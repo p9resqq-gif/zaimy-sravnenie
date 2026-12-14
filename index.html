@@ -8,29 +8,50 @@
 <title>Займы на карту: сравнение условий МФО</title>
 <meta name="description" content="Сравнение условий микрозаймов: сумма, срок, полная стоимость займа (ПСК), номер в реестре Банка России. Сайт-информатор, не кредитор.">
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#16202b; --muted:#5d6b7a; --line:#e3e7ec; --accent:#1f7a4d; --accent-ink:#fff; --warn:#8a5a00; --warn-bg:#fff6e0; }
+  :root { --bg:#f3f5f4; --card:#fff; --ink:#14201a; --muted:#5b6b63; --line:#e1e7e3; --accent:#178a52; --accent2:#0f6b3f; --accent-ink:#fff; --soft:#e8f4ed; --warn:#7a5200; --warn-bg:#fff7e3; }
   * { box-sizing:border-box }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif }
-  .wrap { max-width:880px; margin:0 auto; padding:20px max(16px, env(safe-area-inset-left)) 40px }
-  header h1 { font-size:clamp(22px,4.5vw,30px); line-height:1.2; margin:8px 0 6px; text-wrap:balance }
-  header p { margin:0; color:var(--muted) }
-  .risk { margin:16px 0; padding:12px 14px; background:var(--warn-bg); color:var(--warn); border-radius:10px; font-size:14px }
-  .offers { display:grid; gap:14px; margin-top:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)) }
-  .tip { margin:12px 0 0; padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:10px; font-size:14px }
-  .offer { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; gap:10px }
-  .top { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between }
-  .name { font-size:20px; font-weight:700 }
-  .badge { font-size:13px; color:var(--accent); font-weight:600 }
-  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px }
-  .fact { background:var(--bg); border-radius:10px; padding:8px 10px }
+  .bar { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5 }
+  .bar-in { max-width:920px; margin:0 auto; padding:10px max(16px, env(safe-area-inset-left)); display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .logo { display:flex; align-items:center; gap:9px; font-weight:800; font-size:17px; color:var(--ink); text-decoration:none; letter-spacing:-.2px }
+  .mark { width:30px; height:30px; border-radius:9px; background:#0f5c38; display:grid; place-items:center; color:#fff; font-size:17px; font-weight:900 }
+  .bar-note { font-size:12.5px; color:var(--muted); text-align:right }
+  .hero { background:#0f5c38; color:#fff }
+  .hero-in { max-width:920px; margin:0 auto; padding:26px max(16px, env(safe-area-inset-left)) 28px }
+  .hero h1 { font-size:clamp(24px,5vw,36px); line-height:1.15; margin:0 0 8px; text-wrap:balance; letter-spacing:-.4px }
+  .hero p { margin:0; opacity:.92; max-width:60ch }
+  .chips { display:flex; flex-wrap:wrap; gap:4px 8px; margin-top:14px }
+  .chip { font-size:14px; font-weight:600; opacity:.95 }
+  .chip+.chip::before { content:"·"; margin-right:8px; opacity:.6 }
+  .hero .go { display:inline-block; margin-top:18px; background:#fff; color:var(--accent2); font-weight:800; text-decoration:none; padding:12px 20px; border-radius:11px }
+  .wrap { max-width:920px; margin:0 auto; padding-block:18px 40px; padding-left:max(16px, env(safe-area-inset-left)); padding-right:max(16px, env(safe-area-inset-right)) }
+  .risk { margin:0 0 12px; padding:11px 14px; background:var(--warn-bg); color:var(--warn); border-radius:10px; font-size:13.5px }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:10px; margin:14px 0 6px }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; gap:11px; align-items:flex-start; font-size:14.5px }
+  .step i { font-style:normal; flex:none; width:28px; height:28px; border-radius:50%; background:var(--soft); color:var(--accent2); font-weight:800; display:grid; place-items:center }
+  .step b { display:block }
+  .tip { margin:12px 0 0; padding:12px 14px; background:var(--soft); border-radius:10px; font-size:14px }
+  h2 { font-size:20px; margin:26px 0 8px; letter-spacing:-.2px }
+  .offers { display:grid; gap:14px; margin-top:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)) }
+  .offer { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:grid; gap:11px; box-shadow:0 1px 2px rgba(20,32,26,.04); position:relative }
+  .offer.hot { border:2px solid var(--accent) }
+  .offer.hot::after { content:"Первый заём 0%*"; position:absolute; top:-11px; right:14px; background:var(--accent); color:#fff; font-size:12px; font-weight:800; padding:3px 10px; border-radius:999px }
+  .top { display:flex; gap:12px; align-items:center }
+  .av { flex:none; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; font-weight:900; font-size:18px; background:var(--c,#178a52) }
+  .nm { display:grid; min-width:0 }
+  .name { font-size:19px; font-weight:800; line-height:1.2 }
+  .badge { font-size:13px; color:var(--accent); font-weight:700 }
+  .facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+  .fact { background:var(--bg); border-radius:10px; padding:8px 10px; font-weight:600; font-size:15px }
   .fact b { display:block; font-size:12px; color:var(--muted); font-weight:500 }
-  .btn { display:block; text-align:center; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:700; padding:13px 16px; border-radius:10px }
-  .btn:hover { filter:brightness(1.08) }
-  .legal { font-size:12px; color:var(--muted); line-height:1.45 }
+  .btn { display:block; text-align:center; background:var(--accent); color:var(--accent-ink); text-decoration:none; font-weight:800; padding:14px 16px; border-radius:11px; font-size:16px }
+  .btn:hover { background:var(--accent2) }
+  .btn::after { content:" →" }
+  .legal { font-size:11.5px; color:var(--muted); line-height:1.45 }
   .ad { font-size:11px; color:var(--muted) }
+  ul { margin:0; padding-left:20px; display:grid; gap:6px }
   footer { margin-top:28px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; display:grid; gap:8px }
-  h2 { font-size:18px; margin:26px 0 8px }
-  ul { margin:0; padding-left:20px }
+  @media (max-width:520px){ .bar-note{display:none} }
 </style>
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
@@ -40,20 +61,21 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <noscript><div><img src="https://mc.yandex.ru/watch/115063442" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
 <body>
+<div class="bar"><div class="bar-in"><a class="logo" href="#"><span class="mark">₽</span>Займы‑Сравнение</a><span class="bar-note">Только МФО из реестра Банка России</span></div></div>
+<section class="hero"><div class="hero-in">
+  <h1>Займы на карту: сравните условия до оформления</h1>
+  <p>9 МФО из реестра Банка России. Сумма, срок и полная стоимость займа (ПСК) — на одной странице.</p>
+  <div class="chips"><span class="chip">Реестр ЦБ РФ</span><span class="chip">Онлайн, без визита в офис</span><span class="chip">Первый заём 0% у 2 МФО*</span></div>
+  <a class="go" href="#mfo">Смотреть предложения ↓</a>
+</div></section>
 <div class="wrap">
-  <header>
-    <h1>Займы на карту: сравните условия до оформления</h1>
-    <p>9 МФО из реестра Банка России. Сумма, срок и полная стоимость займа (ПСК) — на одной странице.</p>
-  </header>
-
   <div class="risk"><b>Взвесьте риски.</b> Заём — это долг. Просрочка ведёт к штрафам и ухудшает кредитную историю. Берите только сумму, которую точно сможете вернуть в срок. Одобрение не гарантировано: решение принимает МФО.</div>
 
-  <div class="tip"><b>Как повысить шанс одобрения.</b> Каждая МФО решает сама и по своим правилам. Если одна отказала, другая может одобрить: многие подают заявки в 2–3 компании и выбирают лучшее предложение. Отправка заявки ни к чему не обязывает — договор подписываете только вы.</div>
-
+  <h2>Предложения МФО</h2>
   <div class="offers" id="mfo">
 
-    <article class="offer">
-      <div class="top"><span class="name">Манимен</span><span class="badge">Первый заём под 0%*</span></div>
+    <article class="offer hot">
+      <div class="top"><span class="av" style="--c:#e2483d">М</span><span class="nm"><span class="name">Манимен</span><span class="badge">Первый заём под 0%*</span></span></div>
       <div class="facts">
         <div class="fact"><b>Сумма</b>3 000 – 100 000 ₽</div>
         <div class="fact"><b>Срок</b>5 дней – 6 месяцев</div>
@@ -65,8 +87,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
       <div class="ad">Реклама. ООО МФК «Мани Мен», ИНН 7704784072. erid: 2SDnjdTrs6M</div>
     </article>
 
-    <article class="offer">
-      <div class="top"><span class="name">Быстроденьги</span><span class="badge">0% для новых клиентов*</span></div>
+    <article class="offer hot">
+      <div class="top"><span class="av" style="--c:#f08a00">Б</span><span class="nm"><span class="name">Быстроденьги</span><span class="badge">0% для новых клиентов*</span></span></div>
       <div class="facts">
         <div class="fact"><b>Сумма</b>3 000 – 100 000 ₽</div>
         <div class="fact"><b>Срок</b>до 180 дней</div>
@@ -79,7 +101,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     </article>
 
     <article class="offer">
-      <div class="top"><span class="name">Простые Займы</span><span class="badge">Первый заём до 30 000 ₽</span></div>
+      <div class="top"><span class="av" style="--c:#2f7de1">П</span><span class="nm"><span class="name">Простые Займы</span><span class="badge">Первый заём до 30 000 ₽</span></span></div>
       <div class="facts">
         <div class="fact"><b>Сумма</b>1 000 – 100 000 ₽</div>
         <div class="fact"><b>Срок</b>5 дней – 6 месяцев</div>
@@ -93,7 +115,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 
 
     <article class="offer">
-      <div class="top"><span class="name">Альфа Деньги</span><span class="badge">Кредитный лимит</span></div>
+      <div class="top"><span class="av" style="--c:#d7263d">А</span><span class="nm"><span class="name">Альфа Деньги</span><span class="badge">Кредитный лимит</span></span></div>
       <div class="facts"><div class="fact"><b>Сумма</b>по решению МФО</div><div class="fact"><b>ПСК</b>до 292% годовых</div><div class="fact"><b>Возраст</b>от 18 лет</div></div>
       <a class="btn" href="https://trk.ppdu.ru/click?uid=370743&amp;oid=1634&amp;erid=2SDnjdr3sYP" rel="sponsored nofollow noopener" target="_blank">Подать заявку на сайте МФО</a>
       <div class="legal">ООО МКК «А ДЕНЬГИ», ИНН 7708400979, ОГРН 1217700636944. Рег. номер в реестре МФО Банка России № 2203045009821 от 03.03.2022.</div>
@@ -101,7 +123,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     </article>
 
     <article class="offer">
-      <div class="top"><span class="name">Max.Credit</span><span class="badge">Первый заём до 7 000 ₽</span></div>
+      <div class="top"><span class="av" style="--c:#6a3fd1">M</span><span class="nm"><span class="name">Max.Credit</span><span class="badge">Первый заём до 7 000 ₽</span></span></div>
       <div class="facts"><div class="fact"><b>Сумма</b>3 000 – 30 000 ₽</div><div class="fact"><b>ПСК</b>до 292% годовых</div><div class="fact"><b>Возраст</b>18 – 65 лет</div></div>
       <a class="btn" href="https://trk.ppdu.ru/click?uid=370743&amp;oid=1062&amp;erid=2SDnjcT1SY3" rel="sponsored nofollow noopener" target="_blank">Подать заявку на сайте МФО</a>
       <div class="legal">ООО МКК «М-Деньги», ИНН 9703151232, ОГРН 1237700493216. Рег. номер в реестре МФО Банка России № 2303045009991 от 25.09.2023.</div>
@@ -109,7 +131,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     </article>
 
     <article class="offer">
-      <div class="top"><span class="name">Webbankir</span><span class="badge">Онлайн на карту</span></div>
+      <div class="top"><span class="av" style="--c:#1b9e77">W</span><span class="nm"><span class="name">Webbankir</span><span class="badge">Онлайн на карту</span></span></div>
       <div class="facts"><div class="fact"><b>Сумма</b>по решению МФО</div><div class="fact"><b>ПСК</b>до 292% годовых</div><div class="fact"><b>Возраст</b>от 18 лет</div></div>
       <a class="btn" href="https://trk.ppdu.ru/click?uid=370743&amp;oid=1639&amp;erid=2SDnjc3GiTC" rel="sponsored nofollow noopener" target="_blank">Подать заявку на сайте МФО</a>
       <div class="legal">ООО МФК «ВЭББАНКИР», ИНН 7733812126, ОГРН 1127746630846. Рег. номер в реестре МФО Банка России № 2120177002077 от 11.09.2012.</div>
@@ -117,7 +139,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     </article>
 
     <article class="offer">
-      <div class="top"><span class="name">Срочноденьги</span><span class="badge">Онлайн-заём</span></div>
+      <div class="top"><span class="av" style="--c:#0b7a75">С</span><span class="nm"><span class="name">Срочноденьги</span><span class="badge">Онлайн-заём</span></span></div>
       <div class="facts"><div class="fact"><b>Сумма</b>2 000 – 30 000 ₽</div><div class="fact"><b>Срок</b>1 – 30 дней</div><div class="fact"><b>ПСК</b>292% годовых</div><div class="fact"><b>Возраст</b>18 – 65 лет</div></div>
       <a class="btn" href="https://trk.ppdu.ru/click?uid=370743&amp;oid=1701&amp;erid=2SDnjeVT5Gb" rel="sponsored nofollow noopener" target="_blank">Подать заявку на сайте МФО</a>
       <div class="legal">ООО МКК «Срочноденьги», ИНН 5260271530, ОГРН 1105260001857. Рег. номер в реестре МФО Банка России № 2110552000304 от 03.08.2011.</div>
@@ -125,7 +147,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     </article>
 
     <article class="offer">
-      <div class="top"><span class="name">Fin5</span><span class="badge">Онлайн на карту</span></div>
+      <div class="top"><span class="av" style="--c:#3657c9">F</span><span class="nm"><span class="name">Fin5</span><span class="badge">Онлайн на карту</span></span></div>
       <div class="facts"><div class="fact"><b>Сумма</b>по решению МФО</div><div class="fact"><b>ПСК</b>до 292% годовых</div><div class="fact"><b>Возраст</b>21 – 70 лет</div></div>
       <a class="btn" href="https://trk.ppdu.ru/click?uid=370743&amp;oid=1340&amp;erid=2SDnjdHdNJX" rel="sponsored nofollow noopener" target="_blank">Подать заявку на сайте МФО</a>
       <div class="legal">ООО МКК «Старлинк», ИНН 6316292400, ОГРН 1256300018919. Рег. номер в реестре МФО Банка России № 2503336010195 от 29.10.2025.</div>
@@ -133,13 +155,23 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     </article>
 
     <article class="offer">
-      <div class="top"><span class="name">Finlove</span><span class="badge">Небольшие суммы</span></div>
+      <div class="top"><span class="av" style="--c:#d63384">F</span><span class="nm"><span class="name">Finlove</span><span class="badge">Небольшие суммы</span></span></div>
       <div class="facts"><div class="fact"><b>Сумма</b>3 000 – 15 000 ₽</div><div class="fact"><b>Срок</b>5 – 35 дней</div><div class="fact"><b>ПСК</b>до 292% годовых</div><div class="fact"><b>Возраст</b>20 – 65 лет</div></div>
       <a class="btn" href="https://trk.ppdu.ru/click?uid=370743&amp;oid=2968&amp;erid=2SDnjeCk1ec" rel="sponsored nofollow noopener" target="_blank">Подать заявку на сайте МФО</a>
       <div class="legal">ООО «МКК «Клик сервис», ИНН 9709064314, ОГРН 1207700283230. Рег. номер в реестре МФО Банка России № 2103045009706 от 09.07.2021.</div>
       <div class="ad">Реклама. ООО «МКК «Клик сервис», ИНН 9709064314. erid: 2SDnjeCk1ec</div>
     </article>
   </div>
+
+  <h2>Как получить заём</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><span><b>Выберите МФО</b>Сравните сумму, срок и ПСК</span></div>
+    <div class="step"><i>2</i><span><b>Заполните анкету</b>На официальном сайте МФО</span></div>
+    <div class="step"><i>3</i><span><b>Получите решение</b>Деньги — на карту, если МФО одобрит</span></div>
+  </div>
+
+  <div class="tip"><b>Как повысить шанс одобрения.</b> Каждая МФО решает сама и по своим правилам. Если одна отказала, другая может одобрить: многие подают заявки в 2–3 компании и выбирают лучшее предложение. Отправка заявки ни к чему не обязывает — договор подписываете только вы.</div>
+
 
   <h2 id="kak-vybrat">Как выбрать заём</h2>
   <ul>
