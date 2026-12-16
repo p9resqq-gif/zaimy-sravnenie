@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://mc.yandex.ru https://yastatic.net 'sha256-e0W0bQkRg1wImd3UkZMUFXGEqSyvIwvOzc6p5Za0ZKc=' 'sha256-T74k+HvfJavE5AIyqfiaFD6ntJNSel/r57u9x1pbM9I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://mc.yandex.ru; media-src 'self'; connect-src 'self' https://mc.yandex.com https://mc.yandex.ru wss://mc.yandex.ru; frame-src https://mc.yandex.com https://mc.yandex.ru; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://mc.yandex.ru https://yastatic.net 'sha256-e0W0bQkRg1wImd3UkZMUFXGEqSyvIwvOzc6p5Za0ZKc=' 'sha256-dt1fXStodG5BW/5hdY4nvG3Ah878LpszR+mGN7CxiEU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://mc.yandex.ru; media-src 'self'; connect-src 'self' https://mc.yandex.com https://mc.yandex.ru wss://mc.yandex.ru; frame-src https://mc.yandex.com https://mc.yandex.ru; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,7 +101,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115063442" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <script>
-document.addEventListener("DOMContentLoaded",function(){try{var q=new URLSearchParams(location.search);var v={sub1:q.get("cid")||"none",sub2:q.get("src")||"",sub3:q.get("reg")||"",sub4:(q.get("kw")||"").slice(0,60)};var n=0;document.querySelectorAll('a.btn[href*="trk.ppdu.ru"]').forEach(function(a){n++;var u=new URL(a.href);for(var k in v){if(v[k])u.searchParams.set(k,v[k]);}u.searchParams.set("sub5","p"+n);a.href=u.toString();});}catch(e){}});
+document.addEventListener("DOMContentLoaded",function(){try{var q=new URLSearchParams(location.search);var v={sub1:q.get("utm_campaign")||q.get("cid")||"none",sub2:q.get("src")||"",sub3:q.get("reg")||"",sub4:(q.get("utm_term")||q.get("kw")||"").slice(0,60)};var n=0;document.querySelectorAll('a.btn[href*="trk.ppdu.ru"]').forEach(function(a){n++;var u=new URL(a.href);for(var k in v){if(v[k])u.searchParams.set(k,v[k]);}u.searchParams.set("sub5","p"+n);a.href=u.toString();});}catch(e){}});
 </script>
 </head>
 <body>
